@@ -1,0 +1,34 @@
+name: Weekly Snapshot Refresh
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh live snapshot (if EVERYINFRA_API_KEY configured)
+        env:
+          EVERYINFRA_API_KEY: ${{ secrets.EVERYINFRA_API_KEY }}
+        run: |
+          if [ -n "$EVERYINFRA_API_KEY" ]; then
+            python3 scripts/fetch_latest.py
+          else
+            echo "No EVERYINFRA_API_KEY secret set; updating heartbeat metadata only."
+          fi
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > data/LAST_CHECKED_UTC.txt
+      - name: Commit snapshot update
+        run: |
+          git config user.name "dataset-refresh-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "chore(data): weekly snapshot refresh (nostr-zaps-social-graph)"
+          git push

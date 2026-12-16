@@ -1,0 +1,122 @@
+{
+  "repo": "nostr-zaps-social-graph",
+  "release": "v2026.12",
+  "files": [
+    {
+      "file": "nostr_zaps.parquet",
+      "rows": 1305759,
+      "bytes": 87642116,
+      "columns": [
+        {
+          "column": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "created_at",
+          "type": "BIGINT"
+        },
+        {
+          "column": "sender",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "recipient",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "target_event",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "target_addr",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "amount_msat",
+          "type": "BIGINT"
+        },
+        {
+          "column": "comment",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "relay",
+          "type": "VARCHAR"
+        }
+      ],
+      "sample_rows": 1000
+    },
+    {
+      "file": "nostr_notes.parquet",
+      "rows": 644982,
+      "bytes": 23347210,
+      "columns": [
+        {
+          "column": "id",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "created_at",
+          "type": "BIGINT"
+        },
+        {
+          "column": "pubkey",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "kind",
+          "type": "BIGINT"
+        },
+        {
+          "column": "content",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "root_id",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "reply_id",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "deleted",
+          "type": "BIGINT"
+        },
+        {
+          "column": "reaction_count",
+          "type": "BIGINT"
+        }
+      ],
+      "sample_rows": 0
+    },
+    {
+      "file": "nostr_cursors.parquet",
+      "rows": 9,
+      "bytes": 1092,
+      "columns": [
+        {
+          "column": "relay",
+          "type": "VARCHAR"
+        },
+        {
+          "column": "until_ts",
+          "type": "BIGINT"
+        },
+        {
+          "column": "done",
+          "type": "BIGINT"
+        },
+        {
+          "column": "pages",
+          "type": "BIGINT"
+        },
+        {
+          "column": "error",
+          "type": "VARCHAR"
+        }
+      ],
+      "sample_rows": 0
+    }
+  ]
+}
